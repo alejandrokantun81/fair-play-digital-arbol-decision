@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="_ds/an-huac-mayab-educar-para-transformar-44f5d926-dece-4fcd-94fa-821a7f910bd0/tokens/colors.css">
+<link rel="stylesheet" href="_ds/an-huac-mayab-educar-para-transformar-44f5d926-dece-4fcd-94fa-821a7f910bd0/tokens/typography.css">
+<link rel="stylesheet" href="_ds/an-huac-mayab-educar-para-transformar-44f5d926-dece-4fcd-94fa-821a7f910bd0/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/an-huac-mayab-educar-para-transformar-44f5d926-dece-4fcd-94fa-821a7f910bd0/tokens/base.css">
+<link rel="stylesheet" href="_ds/an-huac-mayab-educar-para-transformar-44f5d926-dece-4fcd-94fa-821a7f910bd0/styles.css">
+<script src="_ds/an-huac-mayab-educar-para-transformar-44f5d926-dece-4fcd-94fa-821a7f910bd0/_ds_bundle.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<style>
+body{margin:0;background:#F4F4F4;font-family:var(--font-sans);color:var(--raisin-black);overflow-x:hidden}
+a{color:var(--orange-700)}a:hover{color:var(--orange)}
+*{box-sizing:border-box}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:#CFCFCF;border-radius:99px}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column;font-family:var(--font-sans)">
+
+<header style="position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--gray-200)">
+<div style="max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,24px)">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 8px">
+<div style="display:flex;align-items:center;gap:12px;min-width:0">
+<div style="width:40px;height:40px;border-radius:12px;background:var(--orange);display:flex;align-items:center;justify-content:center;flex:none">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"></circle><circle cx="6" cy="19" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="M12 7.5V12m0 0L6 16.5m6-4.5 6 4.5"></path></svg>
+</div>
+<div style="min-width:0">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+<span style="font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--rich-black)">Fair Play Digital</span>
+<x-import component-from-global-scope="AnHuacMayabEducarParaTransformar_44f5d9.Badge" hint-size="90px,24px">Kinetix HR</x-import>
+</div>
+<div style="font-size:13px;color:var(--gray-600);line-height:1.3">Universidad Anáhuac Mayab · Módulo 5 · Constructor de Nodos de Decisión</div>
+</div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<x-import component-from-global-scope="AnHuacMayabEducarParaTransformar_44f5d9.Button" variant="ghost" size="sm" onClick="{{ askReset }}" hint-size="auto,36px">Restablecer todo</x-import>
+<x-import component-from-global-scope="AnHuacMayabEducarParaTransformar_44f5d9.Button" size="sm" onClick="{{ goExport }}" hint-size="auto,36px">Exportar Excel</x-import>
+</div>
+</div>
+<nav style="display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+<button onClick="{{ t.go }}" style="flex:none;border:0;cursor:pointer;font:700 14px var(--font-sans);padding:10px 18px;border-radius:999px;background:{{ t.bg }};color:{{ t.fg }};white-space:nowrap">{{ t.label }}</button>
+</sc-for>
+</nav>
+</div>
+</header>
+
+<main style="flex:1;max-width:1200px;width:100%;margin:0 auto;padding:clamp(20px,4vw,40px) clamp(16px,4vw,24px)">
+
+<sc-if value="{{ isTab1 }}" hint-placeholder-val="{{ true }}">
+<section style="display:grid;gap:32px">
+<div style="background:var(--rich-black);color:#fff;border-radius:28px;padding:clamp(24px,5vw,56px)">
+<div style="max-width:760px">
+<div style="font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)">Guía rápida · Caso 3 “Fair Play Digital”</div>
+<h2 style="margin:12px 0 0;font-size:clamp(28px,5vw,48px);line-height:1.1;font-weight:800;letter-spacing:-.02em;color:#fff">Entiende los <span style="color:var(--orange)">nodos de decisión</span> en 2 minutos</h2>
+<p style="margin:16px 0 0;font-size:17px;line-height:1.6;color:#CFCFCF">Un <strong style="color:#fff">árbol de decisión conversacional</strong> es el mapa paso a paso que le dice a tu chatbot qué responder y hacia dónde dirigir la conversación según lo que el colaborador conteste. Al terminar de armarlo, lo exportarás a un <strong style="color:#fff">archivo Excel (.xlsx)</strong> listo para subirlo a Gemini, ChatGPT o Claude.</p>
+<div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
+<x-import component-from-global-scope="AnHuacMayabEducarParaTransformar_44f5d9.Button" size="lg" onClick="{{ goBuilder }}" hint-size="auto,56px">Ir al constructor</x-import>
+</div>
+</div>
+</div>
+
+<div>
+<h3 style="margin:0 0 16px;font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--rich-black)">Tipos de nodos que usarás en tu árbol</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px">
+<div style="background:#fff;border-radius:20px;border-top:5px solid #2E8B57;padding:20px;box-shadow:var(--shadow-sm)">
+<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#2E8B57">Nodo raíz</span><span style="font-size:13px;font-weight:800;color:#2E8B57">Inicio (N1)</span></div>
+<h4 style="margin:10px 0 0;font-size:16px;font-weight:800;color:var(--rich-black)">Detonador + empatía</h4>
+<p style="margin:6px 0 0;font-size:14px;line-height:1.55;color:var(--gray-600)">Recibe la queja inicial del colaborador, <strong>escucha, parafrasea y valida su emoción</strong> antes de hacer la primera pregunta clave.</p>
+</div>
+<div style="background:#fff;border-radius:20px;border-top:5px solid #2F6DB5;padding:20px;box-shadow:var(--shadow-sm)">
+<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#2F6DB5">Decisión</span><span style="font-size:13px;font-weight:800;color:#2F6DB5">Filtro (?)</span></div>
+<h4 style="margin:10px 0 0;font-size:16px;font-weight:800;color:var(--rich-black)">Pregunta / ramificación</h4>
+<p style="margin:6px 0 0;font-size:14px;line-height:1.55;color:var(--gray-600)">Verifica una condición o política interna (ej. <em>¿Firmó en la tablet?</em>) y ofrece <strong>opciones claras</strong> (Opción 1 / Opción 2) que llevan a otros nodos.</p>
+</div>
+<div style="background:#fff;border-radius:20px;border-top:5px solid #5A3A28;padding:20px;box-shadow:var(--shadow-sm)">
+<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A3A28">Hoja: cierre</span><span style="font-size:13px;font-weight:800;color:#5A3A28">Fin</span></div>
+<h4 style="margin:10px 0 0;font-size:16px;font-weight:800;color:var(--rich-black)">Cierre exitoso</h4>
+<p style="margin:6px 0 0;font-size:14px;line-height:1.55;color:var(--gray-600)">Termina la rama resolviendo el caso conforme a la política de Kinetix y <strong>confirma que el colaborador se siente escuchado</strong>.</p>
+</div>
+<div style="background:#fff;border-radius:20px;border-top:5px solid #C62828;padding:20px;box-shadow:var(--shadow-sm)">
+<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#C62828">Hoja: escala</span><span style="font-size:13px;font-weight:800;color:#C62828">RRHH</span></div>
+<h4 style="margin:10px 0 0;font-size:16px;font-weight:800;color:var(--rich-black)">Escalamiento a RRHH</h4>
+<p style="margin:6px 0 0;font-size:14px;line-height:1.55;color:var(--gray-600)">Genera un ticket y deriva el caso al <strong>Store Manager o Capital Humano</strong>. El bot <strong>nunca</strong> toma decisiones disciplinarias.</p>
+</div>
+</div>
+</div>
+
+<div style="background:#fff;border-radius:28px;padding:clamp(20px,4vw,32px);box-shadow:var(--shadow-sm)">
+<div style="font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-700)">Regla obligatoria · Temas 5.1 y 5.3</div>
+<h3 style="margin:6px 0 20px;font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--rich-black)">Los 4 pasos de la retroalimentación de doble vía</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px">
+<div style="padding:18px;border-radius:20px;background:var(--orange-50)"><span style="display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;font-size:14px;align-items:center;justify-content:center">1</span><p style="margin:10px 0 0;font-weight:800;font-size:15px;color:var(--rich-black)">Escuchar y parafrasear</p><p style="margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--gray-600)">Repite con tus palabras la queja para confirmar que entendiste y eliminar ruido.</p></div>
+<div style="padding:18px;border-radius:20px;background:var(--orange-50)"><span style="display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;font-size:14px;align-items:center;justify-content:center">2</span><p style="margin:10px 0 0;font-weight:800;font-size:15px;color:var(--rich-black)">Validar emocionalmente</p><p style="margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--gray-600)">Contención primero: <em>“Entiendo tu frustración…”</em> antes de citar reglas.</p></div>
+<div style="padding:18px;border-radius:20px;background:var(--orange-50)"><span style="display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;font-size:14px;align-items:center;justify-content:center">3</span><p style="margin:10px 0 0;font-weight:800;font-size:15px;color:var(--rich-black)">Solución según política</p><p style="margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--gray-600)">Orienta de forma neutral usando el protocolo oficial de Kinetix.</p></div>
+<div style="padding:18px;border-radius:20px;background:var(--rich-black)"><span style="display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;font-size:14px;align-items:center;justify-content:center">4</span><p style="margin:10px 0 0;font-weight:800;font-size:15px;color:#fff">Confirmar cierre</p><p style="margin:4px 0 0;font-size:14px;line-height:1.5;color:#CFCFCF">Pregunta si se siente escuchado o si prefiere escalar el caso a RRHH.</p></div>
+</div>
+</div>
+
+<div style="background:#fff;border-radius:28px;padding:clamp(20px,4vw,32px);box-shadow:var(--shadow-sm);display:grid;gap:24px">
+<div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-start;padding-bottom:20px;border-bottom:1px solid var(--gray-200)">
+<div style="flex:2 1 420px;min-width:0">
+<div style="font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-700)">Expediente · Miércoles 13 de noviembre de 2026</div>
+<h3 style="margin:6px 0 0;font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-.02em;color:var(--rich-black)">Caso 3: “Fair Play Digital” — App interna Kinetix HR</h3>
+<p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:var(--gray-600)">Liderado por la <strong>Mtra. Diana Cruz Espinoza</strong> (Comunicación 4.9/5.0), el chatbot atenderá 24/7 a los <strong>80 colaboradores</strong> (9 sucursales, CEDIS y Corporativo) bajo arquitectura <strong>Híbrida</strong> (reactivo para consultas + proactivo para alertas + escalamiento automático a RRHH), protegiendo el <strong>eNPS de 72.4</strong> y alineado con el <strong>Valor #1 (Integridad Técnica / Fair Play)</strong> y <strong>Valor #4 (Colaboración y Empatía Operativa)</strong>.</p>
+</div>
+<div style="flex:1 1 260px;background:var(--orange-50);border-radius:20px;padding:18px;font-size:14px;line-height:1.5;color:var(--raisin-black)">
+<div style="font-weight:800;color:var(--orange-700)">Meta del equipo</div>
+<p style="margin:6px 0 0">Diseña al menos <strong>2 de los 3 escenarios</strong> con mínimo <strong>5 nodos</strong> cada uno y expórtalos a Excel para entrenar tu prototipo con IA.</p>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">
+<div style="border-radius:20px;background:var(--gray-100);padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:16px">
+<div>
+<span style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-700)">Escenario A · Comisiones</span>
+<h4 style="margin:6px 0 0;font-size:18px;font-weight:800;color:var(--rich-black)">Reclamo por apropiación de comisión</h4>
+<p style="margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--gray-600)"><strong>Alejandro Silva</strong> (Concept Andares) invirtió 35 min en el <em>Movement Lab</em> con un maratonista. Otro compañero cobró el <strong>AeroStrata Carbon Pro ($6,499 MXN)</strong> y se llevó la comisión de <strong>$97.48 MXN (1.5%)</strong>.</p>
+<div style="margin-top:12px;padding:12px;border-radius:12px;background:#fff;font-size:13px;line-height:1.5"><strong>Protocolo:</strong> La comisión pertenece irrevocablemente a quien realizó y firmó el <em>Gait Analysis</em> en la tablet del Movement Lab (cotejo de hora con ticket POS por el Store Manager).</div>
+</div>
+<x-import component-from-global-scope="AnHuacMayabEducarParaTransformar_44f5d9.Button" variant="dark" size="sm" onClick="{{ goA }}" hint-size="100%,38px">Abrir escenario A en constructor</x-import>
+</div>
+<div style="border-radius:20px;background:var(--gray-100);padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:16px">
+<div>
+<span style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#2F6DB5">Escenario B · Garantía 30 días</span>
+<h4 style="margin:6px 0 0;font-size:18px;font-weight:800;color:var(--rich-black)">Reclamación técnica por garantía</h4>
+<p style="margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--gray-600)">Un corredor exigente usó <strong>25 días</strong> los <strong>Stratus Glide Max Cushion ($4,599 MXN)</strong>, reporta molestias lumbares y desgaste asimétrico, y exige devolución total con actitud prepotente.</p>
+<div style="margin-top:12px;padding:12px;border-radius:12px;background:#fff;font-size:13px;line-height:1.5"><strong>Dilema:</strong> La política otorga cambio inmediato o nota de crédito al 100% por incompatibilidad biomecánica, pero el cliente <strong>no pasó por el Movement Lab</strong> originalmente.</div>
+</div>
+<x-import component-from-global-scope="AnHuacMayabEducarParaTransformar_44f5d9.Button" variant="dark" size="sm" onClick="{{ goB }}" hint-size="100%,38px">Abrir escenario B en constructor</x-import>
+</div>
+<div style="border-radius:20px;background:var(--gray-100);padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:16px">
+<div>
+<span style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#2E8B57">Escenario C · Turnos</span>
+<h4 style="margin:6px 0 0;font-size:18px;font-weight:800;color:var(--rich-black)">Resistencia al cambio de turno</h4>
+<p style="margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--gray-600)">Un asesor técnico se rehúsa a cubrir un <strong>domingo de carrera masiva del Club Kinetix</strong> por compromisos personales y falta de consideración directiva tras un aviso tardío.</p>
+<div style="margin-top:12px;padding:12px;border-radius:12px;background:#fff;font-size:13px;line-height:1.5"><strong>Brecha:</strong> <strong>No existe protocolo claro</strong> para ajustes de turno excepcionales. El bot debe contener, buscar acuerdos voluntarios y escalar la mediación a RRHH sin sancionar.</div>
+</div>
+<x-import component-from-global-scope="AnHuacMayabEducarParaTransformar_44f5d9.Button" variant="dark" size="sm" onClick="{{ goC }}" hint-size="100%,38px">Abrir escenario C en constructor</x-import>
+</div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isTab2 }}" hint-placeholder-val="{{ false }}">
+<section style="display:grid;gap:20px">
+<div style="background:#fff;border-radius:28px;padding:clamp(18px,3vw,28px);box-shadow:var(--shadow-sm);display:grid;gap:18px">
+<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center">
+<div style="flex:1 1 300px">
+<h2 style="margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--rich-black)">Constructor del árbol de decisión</h2>
+<p style="margin:4px 0 0;font-size:14px;color:var(--gray-600);line-height:1.5">Llena cada tarjeta de arriba hacia abajo y conecta las respuestas con los menús <strong>“Ir a →”</strong>.</p>
+</div>
+<x-import component-from-global-scope="AnHuacMayabEducarParaTransformar_44f5d9.Button" size="sm" onClick="{{ goExport }}" hint-size="auto,36px">Listo: ir a exportar Excel</x-import>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px">
+<sc-for list="{{ scBtns }}" as="s" hint-placeholder-count="3">
+<button onClick="{{ s.pick }}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:16px;border:2px solid {{ s.border }};background:{{ s.bg }};text-align:left;cursor:pointer;font-family:var(--font-sans);color:var(--rich-black)">
+<span><span style="display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-600)">{{ s.eyebrow }}</span><span style="display:block;font-size:15px;font-weight:800;margin-top:2px">{{ s.name }}</span></span>
+<span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:{{ s.badgeBg }};color:{{ s.badgeFg }};white-space:nowrap">{{ s.badge }}</span>
+</button>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:16px;border-top:1px solid var(--gray-200)">
+<x-import component-from-global-scope="AnHuacMayabEducarParaTransformar_44f5d9.Button" variant="outline" size="sm" onClick="{{ askGuided }}" hint-size="auto,36px">Cargar ejemplo guiado (5 nodos)</x-import>
+<x-import component-from-global-scope="AnHuacMayabEducarParaTransformar_44f5d9.Button" variant="outline" size="sm" onClick="{{ askEmpty }}" hint-size="auto,36px">Plantilla vacía (5 nodos)</x-import>
+<x-import component-from-global-scope="AnHuacMayabEducarParaTransformar_44f5d9.Button" size="sm" onClick="{{ addNode }}" hint-size="auto,36px">+ Agregar nodo</x-import>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<div style="flex:2 1 520px;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px">
+<sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="background:#fff;border:2px dashed var(--gray-300);border-radius:28px;padding:40px 24px;text-align:center;display:grid;gap:12px;justify-items:center">
+<h3 style="margin:0;font-size:22px;font-weight:800;color:var(--rich-black)">El escenario {{ activeCode }} aún está vacío</h3>
+<p style="margin:0;max-width:440px;font-size:15px;color:var(--gray-600);line-height:1.5">Carga un ejemplo guiado de 5 nodos para editarlo, o usa una plantilla vacía de 5 nodos listos para llenar.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+<x-import component-from-global-scope="AnHuacMayabEducarParaTransformar_44f5d9.Button" size="sm" onClick="{{ askGuided }}" hint-size="auto,36px">Cargar ejemplo guiado</x-import>
+<x-import component-from-global-scope="AnHuacMayabEducarParaTransformar_44f5d9.Button" variant="outline" size="sm" onClick="{{ askEmpty }}" hint-size="auto,36px">Plantilla vacía</x-import>
+</div>
+</div>
+</sc-if>
+<sc-for list="{{ nodes }}" as="n" hint-placeholder-count="3">
+<article id="{{ n.cardId }}" style="background:#fff;border-radius:24px;border-left:6px solid {{ n.color }};box-shadow:{{ n.shadow }};overflow:hidden;transition:box-shadow .3s">
+<div style="background:{{ n.soft }};padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+<span style="padding:5px 12px;border-radius:999px;background:var(--rich-black);color:#fff;font-weight:800;font-size:13px">{{ n.id }}</span>
+<select value="{{ n.type }}" onChange="{{ n.onType }}" style="border:1px solid var(--gray-300);border-radius:12px;background:#fff;padding:8px 10px;font:700 13px var(--font-sans);color:var(--rich-black);cursor:pointer;max-width:100%">
+<sc-for list="{{ typeOpts }}" as="o"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+</select>
+<select value="{{ n.phase }}" onChange="{{ n.onPhase }}" style="border:1px solid var(--gray-300);border-radius:12px;background:#fff;padding:8px 10px;font:600 13px var(--font-sans);color:var(--raisin-black);cursor:pointer;max-width:100%">
+<sc-for list="{{ phaseOpts }}" as="p"><option value="{{ p }}">{{ p }}</option></sc-for>
+</select>
+</div>
+<sc-if value="{{ n.canDelete }}" hint-placeholder-val="{{ true }}"><button onClick="{{ n.onDelete }}" style="border:0;background:transparent;cursor:pointer;font:700 13px var(--font-sans);color:var(--danger);padding:6px 12px;border-radius:999px">Eliminar</button></sc-if>
+<sc-if value="{{ n.isRoot }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;font-weight:700;color:#2E8B57">Nodo inicial</span></sc-if>
+</div>
+<div style="padding:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px">
+<div><label style="display:block;font-size:13px;font-weight:700;color:var(--rich-black);margin-bottom:6px">Título corto del nodo</label>
+<input type="text" value="{{ n.title }}" onChange="{{ n.onTitle }}" placeholder="Ej. Verificación de Gait Analysis" style="width:100%;border:1px solid var(--gray-300);border-radius:12px;padding:10px 14px;font:700 14px var(--font-sans);color:var(--rich-black);background:#fff" style-focus="border-color:var(--orange);outline:none;box-shadow:0 0 0 3px var(--focus-ring)"></div>
+<div><label style="display:block;font-size:13px;font-weight:700;color:var(--rich-black);margin-bottom:6px">Detonador / condición</label>
+<input type="text" value="{{ n.condition }}" onChange="{{ n.onCondition }}" placeholder="Ej. ¿Firmó la prueba en tablet?" style="width:100%;border:1px solid var(--gray-300);border-radius:12px;padding:10px 14px;font:500 14px var(--font-sans);color:var(--rich-black);background:#fff" style-focus="border-color:var(--orange);outline:none;box-shadow:0 0 0 3px var(--focus-ring)"></div>
+</div>
+<div><label style="display:block;font-size:13px;font-weight:700;color:var(--rich-black);margin-bottom:6px">Mensaje del chatbot</label>
+<textarea rows="3" value="{{ n.message }}" onChange="{{ n.onMessage }}" placeholder="Escribe lo que dirá el chatbot Kinetix HR (valida emocionalmente antes de dar reglas)..." style="width:100%;border:1px solid var(--gray-300);border-radius:12px;padding:12px 14px;font:500 14px/1.55 var(--font-sans);color:var(--rich-black);background:#fff;resize:vertical" style-focus="border-color:var(--orange);outline:none;box-shadow:0 0 0 3px var(--focus-ring)"></textarea></div>
+
+<sc-if value="{{ n.isLeaf }}" hint-placeholder-val="{{ false }}">
+<div style="padding-top:14px;border-top:1px solid var(--gray-200)">
+<label style="display:block;font-size:13px;font-weight:700;color:var(--rich-black);margin-bottom:6px">Acción final del sistema</label>
+<input type="text" value="{{ n.finalAction }}" onChange="{{ n.onFinal }}" placeholder="{{ n.finalPlaceholder }}" style="width:100%;border:1px solid var(--gray-300);border-radius:12px;padding:10px 14px;font:500 14px var(--font-sans);color:var(--rich-black);background:var(--gray-100)" style-focus="border-color:var(--orange);outline:none;box-shadow:0 0 0 3px var(--focus-ring);background:#fff">
+</div>
+</sc-if>
+<sc-if value="{{ n.notLeaf }}" hint-placeholder-val="{{ true }}">
+<div style="padding-top:14px;border-top:1px solid var(--gray-200);display:grid;gap:10px">
+<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center">
+<span style="font-size:14px;font-weight:800;color:var(--rich-black)">Opciones del usuario (ramas)</span>
+<sc-if value="{{ n.canAddOpt }}" hint-placeholder-val="{{ false }}"><button onClick="{{ n.onAddOpt }}" style="border:0;cursor:pointer;font:700 13px var(--font-sans);color:var(--orange-700);background:var(--orange-50);padding:7px 14px;border-radius:999px">+ Añadir 3ra opción</button></sc-if>
+</div>
+<sc-for list="{{ n.options }}" as="o" hint-placeholder-count="2">
+<div style="padding:14px;border-radius:16px;background:var(--gray-100);display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">
+<div style="flex:2 1 240px;min-width:0"><label style="display:block;font-size:12px;font-weight:700;color:var(--gray-600);margin-bottom:6px">Opción {{ o.num }} (respuesta del colaborador)</label>
+<input type="text" value="{{ o.text }}" onChange="{{ o.onText }}" placeholder="Ej. Sí realicé la prueba en la tablet..." style="width:100%;border:1px solid var(--gray-300);border-radius:12px;padding:10px 14px;font:500 14px var(--font-sans);color:var(--rich-black);background:#fff" style-focus="border-color:var(--orange);outline:none;box-shadow:0 0 0 3px var(--focus-ring)"></div>
+<div style="flex:1 1 200px;min-width:0"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><label style="font-size:12px;font-weight:700;color:var(--orange-700)">Ir a →</label>
+<sc-if value="{{ o.canRemove }}" hint-placeholder-val="{{ false }}"><button onClick="{{ o.onRemove }}" style="border:0;background:transparent;cursor:pointer;font:700 12px var(--font-sans);color:var(--danger);padding:0">Quitar</button></sc-if></div>
+<select value="{{ o.nextId }}" onChange="{{ o.onNext }}" style="width:100%;border:1px solid var(--gray-300);border-radius:12px;padding:10px;font:600 14px var(--font-sans);color:var(--rich-black);background:#fff;cursor:pointer">
+<sc-for list="{{ dests }}" as="d"><option value="{{ d.id }}">{{ d.label }}</option></sc-for>
+</select></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</article>
+</sc-for>
+</div>
+
+<aside style="flex:1 1 300px;min-width:0;position:sticky;top:132px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px">
+<div style="background:#fff;border-radius:24px;padding:20px;box-shadow:var(--shadow-sm)">
+<h3 style="margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600)">Checklist · Escenario {{ activeCode }}</h3>
+<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:8px">
+<sc-for list="{{ checks }}" as="c" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-size:13px;font-weight:600;background:{{ c.bg }};color:{{ c.fg }}">
+<span style="flex:none;width:20px;height:20px;border-radius:50%;background:{{ c.dot }};color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center">{{ c.mark }}</span><span>{{ c.label }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="background:#fff;border-radius:24px;padding:20px;box-shadow:var(--shadow-sm)">
+<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:12px"><h3 style="margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600)">Mapa en vivo</h3><span style="font-size:12px;color:var(--spanish-gray)">Clic para ir al nodo</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px;max-height:55vh;overflow-y:auto;padding-right:4px">
+<sc-for list="{{ levels }}" as="lv" hint-placeholder-count="2">
+<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:8px">
+<p style="margin:0;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--spanish-gray)">{{ lv.label }}</p>
+<sc-for list="{{ lv.nodes }}" as="m">
+<button onClick="{{ m.go }}" style="width:100%;text-align:left;padding:10px 12px;border-radius:16px;border:2px solid {{ m.color }};background:{{ m.soft }};cursor:pointer;font-family:var(--font-sans);color:var(--rich-black)">
+<div style="display:flex;justify-content:space-between;gap:6px;align-items:flex-start"><span style="font-size:13px;font-weight:800">{{ m.id }} · {{ m.title }}</span><span style="flex:none;font-size:11px;font-weight:700;color:{{ m.color }}">{{ m.short }}</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:6px">
+<sc-for list="{{ m.branches }}" as="b"><div style="display:flex;justify-content:space-between;gap:6px;font-size:12px;background:#fff;padding:3px 8px;border-radius:8px;min-width:0"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--gray-600)">{{ b.text }}</span><span style="flex:none;font-weight:800;color:{{ b.color }}">→ {{ b.dest }}</span></div></sc-for>
+</div>
+</button>
+</sc-for>
+</div>
+<div style="text-align:center;color:var(--spanish-gray);font-weight:800;line-height:1">{{ lv.arrow }}</div>
+</sc-for>
+<sc-if value="{{ hasOrphans }}" hint-placeholder-val="{{ false }}">
+<div style="padding-top:10px;border-top:1px dashed var(--warning);display:grid;gap:8px">
+<p style="margin:0;font-size:12px;font-weight:700;color:var(--orange-700);text-transform:uppercase">Nodos sin conectar ({{ orphanCount }})</p>
+<sc-for list="{{ orphans }}" as="m">
+<button onClick="{{ m.go }}" style="width:100%;text-align:left;padding:10px 12px;border-radius:16px;border:2px solid {{ m.color }};background:{{ m.soft }};cursor:pointer;font:800 13px var(--font-sans);color:var(--rich-black)">{{ m.id }} · {{ m.title }}</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}"><p style="text-align:center;font-size:13px;color:var(--spanish-gray);padding:20px 0;margin:0">Agrega nodos para ver el mapa conectado.</p></sc-if>
+</div>
+</div>
+</aside>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isTab3 }}" hint-placeholder-val="{{ false }}">
+<section style="display:grid;gap:20px">
+<div style="background:#fff;border-radius:28px;padding:clamp(18px,3vw,28px);box-shadow:var(--shadow-sm);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 300px"><h2 style="margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--rich-black)">Simulador · App Kinetix HR</h2>
+<p style="margin:4px 0 0;font-size:14px;color:var(--gray-600);line-height:1.5">Prueba en tiempo real las preguntas y ramificaciones que configuraste en el constructor.</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<select value="{{ simCode }}" onChange="{{ onSimScenario }}" style="border:1px solid var(--gray-300);border-radius:999px;background:#fff;padding:10px 16px;font:700 14px var(--font-sans);color:var(--rich-black);cursor:pointer">
+<option value="A">Escenario A: Comisiones</option><option value="B">Escenario B: Garantía 30 días</option><option value="C">Escenario C: Cambio de turno</option>
+</select>
+<x-import component-from-global-scope="AnHuacMayabEducarParaTransformar_44f5d9.Button" variant="outline" size="sm" onClick="{{ restartSim }}" hint-size="auto,36px">Reiniciar simulación</x-import>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<div style="flex:3 1 420px;min-width:0;background:var(--rich-black);border-radius:28px;padding:20px;color:#fff;box-shadow:var(--shadow-lg)">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--raisin-black)">
+<div style="display:flex;align-items:center;gap:12px;min-width:0">
+<div style="flex:none;width:38px;height:38px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff">HR</div>
+<div><div style="font-size:15px;font-weight:800;line-height:1.1">Kinetix HR · Fair Play Bot</div><div style="font-size:12px;color:#6FCF97;margin-top:3px">En línea · Simulador de tu árbol</div></div>
+</div>
+<span style="font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(255,89,0,.2);color:#FFB488;white-space:nowrap">{{ simBadge }}</span>
+</div>
+<div id="sim-chat" style="margin-top:16px;display:grid;gap:12px;height:min(380px,50vh);overflow-y:auto;align-content:start;padding-right:4px;font-size:14px">
+<sc-if value="{{ simEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:20px;border-radius:16px;background:var(--raisin-black);text-align:center;font-size:14px;color:#CFCFCF;margin-top:24px">El escenario {{ simCode }} aún no tiene nodos.</div></sc-if>
+<sc-for list="{{ simMsgs }}" as="m">
+<div style="display:flex;justify-content:{{ m.justify }}"><div style="max-width:88%;border-radius:18px;padding:11px 15px;line-height:1.55;background:{{ m.bg }};color:{{ m.fg }}">
+<span style="display:block;font-size:11px;font-weight:800;color:#FFB488;margin-bottom:3px">{{ m.tag }}</span>{{ m.text }}</div></div>
+</sc-for>
+</div>
+<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--raisin-black);display:grid;gap:8px">
+<p style="margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--spanish-gray);font-weight:700">Responde como el colaborador</p>
+<sc-for list="{{ simOpts }}" as="o">
+<button onClick="{{ o.pick }}" style="width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;border:1px solid #4a4a4a;background:var(--raisin-black);color:#fff;font:500 14px/1.4 var(--font-sans);cursor:pointer" style-hover="border-color:var(--orange)"><span>{{ o.text }}</span><span style="flex:none;font-size:12px;font-weight:800;color:#FFB488">→ {{ o.dest }}</span></button>
+</sc-for>
+<sc-if value="{{ simEnd }}" hint-placeholder-val="{{ false }}">
+<div style="padding:14px;border-radius:16px;font-size:14px;line-height:1.5;background:{{ simEndBg }};color:#fff"><strong>Fin del recorrido ({{ simCur }}):</strong> {{ simEndText }}</div>
+<x-import component-from-global-scope="AnHuacMayabEducarParaTransformar_44f5d9.Button" size="sm" onClick="{{ restartSim }}" hint-size="100%,38px">Probar otra ruta</x-import>
+</sc-if>
+<sc-if value="{{ simEmpty }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="AnHuacMayabEducarParaTransformar_44f5d9.Button" size="sm" onClick="{{ goBuilder }}" hint-size="100%,38px">Ir al constructor</x-import></sc-if>
+</div>
+</div>
+<div style="flex:2 1 300px;min-width:0;display:grid;gap:16px">
+<div style="background:#fff;border-radius:24px;padding:20px;box-shadow:var(--shadow-sm)">
+<h3 style="margin:0 0 12px;font-size:16px;font-weight:800;color:var(--rich-black)">Ruta recorrida</h3>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">
+<sc-for list="{{ crumbs }}" as="c"><span style="padding:5px 12px;border-radius:999px;background:var(--gray-100);font-size:13px;font-weight:800;color:var(--rich-black)">{{ c.id }}</span><span style="color:var(--spanish-gray);font-weight:800">{{ c.arrow }}</span></sc-for>
+</div>
+</div>
+<div style="background:#fff;border-radius:24px;padding:20px;box-shadow:var(--shadow-sm)">
+<h3 style="margin:0 0 10px;font-size:16px;font-weight:800;color:var(--rich-black)">Fase activa de doble vía</h3>
+<div style="padding:14px;border-radius:16px;background:var(--orange-50);font-size:14px;font-weight:700;color:var(--orange-700);line-height:1.4">{{ simPhase }}</div>
+<p style="margin:12px 0 0;font-size:13px;line-height:1.55;color:var(--gray-600)">Si detectas algún mensaje frío o una conexión faltante, vuelve al <strong>constructor</strong> para ajustarlo.</p>
+</div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isTab4 }}" hint-placeholder-val="{{ false }}">
+<section style="display:grid;gap:24px">
+<div style="background:var(--orange);border-radius:28px;padding:clamp(24px,4vw,40px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+<div style="flex:2 1 380px;max-width:640px">
+<div style="font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rich-black)">Paso final · Listo para Gemini, ChatGPT o Claude</div>
+<h2 style="margin:8px 0 0;font-size:clamp(26px,4vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.02em;color:var(--rich-black)">Exporta tu árbol a Excel (.xlsx) para tu prompt</h2>
+<p style="margin:12px 0 0;font-size:16px;line-height:1.55;color:var(--rich-black)">Descarga un libro de Excel con hojas por escenario, reglas de negocio y una <strong>Tabla Unificada para IA</strong>. Luego sube ese archivo junto con el prompt sugerido.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;flex:1 1 240px;max-width:340px">
+<x-import component-from-global-scope="AnHuacMayabEducarParaTransformar_44f5d9.Button" variant="dark" size="lg" onClick="{{ exportExcel }}" hint-size="100%,56px">Descargar Excel (.xlsx)</x-import>
+<x-import component-from-global-scope="AnHuacMayabEducarParaTransformar_44f5d9.Button" variant="outline" size="sm" onClick="{{ exportCsv }}" style="background:transparent;color:var(--rich-black);border-color:var(--rich-black)" hint-size="100%,38px">Descargar CSV (respaldo)</x-import>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:stretch">
+<div style="flex:1 1 380px;min-width:0;background:#fff;border-radius:28px;padding:clamp(18px,3vw,28px);box-shadow:var(--shadow-sm);display:grid;gap:16px;align-content:start">
+<h3 style="margin:0;font-size:20px;font-weight:800;color:var(--rich-black)">1. Datos del equipo y reglas</h3>
+<div><label style="display:block;font-size:13px;font-weight:700;color:var(--rich-black);margin-bottom:6px">Nombre del equipo / integrantes</label>
+<input type="text" value="{{ meta.team }}" onChange="{{ onTeam }}" placeholder="Ej. Equipo Fair Play #1 — Ana, Carlos, Sofía, Diego" style="width:100%;border:1px solid var(--gray-300);border-radius:12px;padding:10px 14px;font:500 14px var(--font-sans);color:var(--rich-black)" style-focus="border-color:var(--orange);outline:none;box-shadow:0 0 0 3px var(--focus-ring)"></div>
+<div><label style="display:block;font-size:13px;font-weight:700;color:var(--rich-black);margin-bottom:6px">Identidad y tono del chatbot (cultura Fair Play)</label>
+<textarea rows="5" value="{{ meta.tone }}" onChange="{{ onTone }}" style="width:100%;border:1px solid var(--gray-300);border-radius:12px;padding:12px 14px;font:500 14px/1.55 var(--font-sans);color:var(--rich-black);resize:vertical" style-focus="border-color:var(--orange);outline:none;box-shadow:0 0 0 3px var(--focus-ring)"></textarea></div>
+<div><label style="display:block;font-size:13px;font-weight:700;color:var(--rich-black);margin-bottom:6px">Límites de actuación y criterio de escalamiento a RRHH</label>
+<textarea rows="5" value="{{ meta.limits }}" onChange="{{ onLimits }}" style="width:100%;border:1px solid var(--gray-300);border-radius:12px;padding:12px 14px;font:500 14px/1.55 var(--font-sans);color:var(--rich-black);resize:vertical" style-focus="border-color:var(--orange);outline:none;box-shadow:0 0 0 3px var(--focus-ring)"></textarea></div>
+</div>
+<div style="flex:1 1 380px;min-width:0;background:var(--rich-black);color:#fff;border-radius:28px;padding:clamp(18px,3vw,28px);display:grid;gap:14px;align-content:start">
+<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start">
+<div style="flex:1 1 220px"><h3 style="margin:0;font-size:20px;font-weight:800;color:#fff">2. Prompt sugerido</h3><p style="margin:4px 0 0;font-size:13px;color:var(--spanish-gray);line-height:1.5">Adjunta el archivo .xlsx en tu IA favorita y pega este prompt.</p></div>
+<x-import component-from-global-scope="AnHuacMayabEducarParaTransformar_44f5d9.Button" size="sm" onClick="{{ copyPrompt }}" hint-size="auto,36px">Copiar prompt</x-import>
+</div>
+<textarea readOnly="{{ true }}" rows="14" value="{{ prompt }}" style="width:100%;border:1px solid var(--raisin-black);border-radius:16px;background:#000;padding:14px;font:12.5px/1.6 var(--font-mono);color:#E6E6E6;resize:vertical;outline:none"></textarea>
+</div>
+</div>
+<div style="background:#fff;border-radius:28px;padding:clamp(18px,3vw,28px);box-shadow:var(--shadow-sm)">
+<div style="margin-bottom:16px"><h3 style="margin:0;font-size:20px;font-weight:800;color:var(--rich-black)">3. Vista previa de la tabla</h3>
+<p style="margin:4px 0 0;font-size:13px;color:var(--gray-600)">{{ exportSummary }} Hojas: System_Prompt_y_Reglas, escenarios activos y Tabla_Unificada_IA.</p></div>
+<div style="overflow-x:auto;border-radius:12px;border:1px solid var(--gray-200)">
+<table style="width:100%;min-width:900px;border-collapse:collapse;text-align:left;font-size:13px">
+<thead><tr style="background:var(--gray-100);color:var(--gray-600);font-size:11px;letter-spacing:.08em;text-transform:uppercase">
+<th style="padding:10px 12px">Escenario</th><th style="padding:10px 12px">ID</th><th style="padding:10px 12px">Tipo</th><th style="padding:10px 12px">Título</th><th style="padding:10px 12px">Fase</th><th style="padding:10px 12px">Mensaje</th><th style="padding:10px 12px">Ramas / destinos</th><th style="padding:10px 12px">Acción final</th></tr></thead>
+<tbody>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+<tr style="vertical-align:top;border-top:1px solid var(--gray-200)">
+<td style="padding:10px 12px;font-weight:700;white-space:nowrap">{{ r.sc }}</td><td style="padding:10px 12px;font-weight:800;color:var(--rich-black)">{{ r.id }}</td><td style="padding:10px 12px;white-space:nowrap">{{ r.type }}</td><td style="padding:10px 12px;font-weight:700">{{ r.title }}</td><td style="padding:10px 12px;color:var(--gray-600)">{{ r.phase }}</td><td style="padding:10px 12px;color:var(--gray-600);min-width:260px">{{ r.message }}</td><td style="padding:10px 12px;white-space:pre-line;min-width:220px">{{ r.branches }}</td><td style="padding:10px 12px;color:var(--gray-600);min-width:160px">{{ r.action }}</td></tr>
+</sc-for>
+</tbody></table>
+</div>
+<sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}"><p style="text-align:center;color:var(--spanish-gray);padding:24px 0 8px;margin:0;font-size:14px">No hay nodos creados todavía. Ve al constructor para armar tu árbol.</p></sc-if>
+</div>
+</section>
+</sc-if>
+</main>
+
+<footer style="background:var(--rich-black);color:var(--spanish-gray);padding:20px 0;font-size:13px">
+<div style="max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,24px);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between">
+<span>Universidad Anáhuac Mayab · Módulo 5 · Caso 3 “Fair Play Digital” (Kinetix HR)</span>
+<span style="color:#6FCF97;font-weight:600">Guardado automático activo en este navegador</span>
+</div>
+</footer>
+
+<sc-if value="{{ hasConfirm }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:60;background:rgba(4,4,4,.6);display:flex;align-items:center;justify-content:center;padding:16px">
+<div style="background:#fff;border-radius:24px;max-width:440px;width:100%;padding:28px;box-shadow:var(--shadow-lg)">
+<h4 style="margin:0;font-size:20px;font-weight:800;color:var(--rich-black)">{{ confirmTitle }}</h4>
+<p style="margin:10px 0 0;font-size:15px;line-height:1.55;color:var(--gray-600)">{{ confirmDesc }}</p>
+<div style="margin-top:24px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap">
+<x-import component-from-global-scope="AnHuacMayabEducarParaTransformar_44f5d9.Button" variant="ghost" size="sm" onClick="{{ closeConfirm }}" hint-size="auto,36px">Cancelar</x-import>
+<x-import component-from-global-scope="AnHuacMayabEducarParaTransformar_44f5d9.Button" size="sm" onClick="{{ confirmYes }}" hint-size="auto,36px">Continuar</x-import>
+</div>
+</div>
+</div>
+</sc-if>
+
+<div style="position:fixed;bottom:20px;right:20px;left:20px;z-index:70;display:grid;gap:8px;justify-items:end;pointer-events:none">
+<sc-for list="{{ toasts }}" as="t">
+<div style="pointer-events:auto;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:var(--shadow-lg);background:{{ t.bg }};color:#fff;max-width:100%">{{ t.msg }}</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { tab: 1, active: 'A', scenarios: null, meta: null, simCode: 'A', simHist: [], simCur: null, confirm: null, toasts: [], flash: '' };
+  KEY = 'fairplay_kinetix_dc_v1';
+  P = ['1. Escucha y Validación', '2. Verificación de Política', '3. Solución Procedimental', '4. Cierre / Escalamiento'];
+  TYPES = {
+    raiz: { label: 'Nodo raíz (inicio)', short: 'Raíz', color: '#2E8B57', soft: '#EAF5EF', leaf: false },
+    decision: { label: 'Nodo de decisión (pregunta/filtro)', short: 'Decisión', color: '#2F6DB5', soft: '#EBF2FA', leaf: false },
+    cierre: { label: 'Hoja: cierre exitoso', short: 'Hoja: Cierre', color: '#5A3A28', soft: '#F3ECE8', leaf: true },
+    escalamiento: { label: 'Hoja: escalamiento a RRHH', short: 'Hoja: Escala RRHH', color: '#C62828', soft: '#FBEBEB', leaf: true }
+  };
+  SC = { A: 'Escenario A: Comisiones', B: 'Escenario B: Garantía 30 Días', C: 'Escenario C: Cambio de Turno' };
+  SHEET = { A: 'Arbol_Escenario_A', B: 'Arbol_Escenario_B', C: 'Arbol_Escenario_C' };
+  DEF_META = {
+    team: '',
+    tone: 'Eres Kinetix HR Fair Play Bot, un asistente interno de mediación digital empático, neutral, respetuoso y claro. Actúas siempre alineado con los valores corporativos de Kinetix: Valor #1 (Integridad Técnica y Competitiva - Fair Play) y Valor #4 (Colaboración Interdisciplinaria y Empatía Operativa), buscando proteger el clima laboral (eNPS 72.4).',
+    limits: '1) Aplica SIEMPRE la secuencia de Retroalimentación de Doble Vía: Escuchar y parafrasear -> Validar emocionalmente -> Orientar con política -> Confirmar cierre. 2) NUNCA tomes decisiones disciplinarias ni señales culpables. 3) Escala automáticamente a Store Manager y Capital Humano (RRHH) cuando falte evidencia, haya falla técnica, no exista protocolo claro o el colaborador siga inconforme.'
+  };
+
+  N(id, type, ph, title, condition, message, options, finalAction) {
+    return { id, type, phase: this.P[ph], title, condition, message, options: options || [], finalAction: finalAction || '' };
+  }
+  O(text, nextId) { return { text, nextId }; }
+
+  guided(c) {
+    const N = (...a) => this.N(...a), O = (...a) => this.O(...a);
+    if (c === 'A') return [
+      N('N1', 'raiz', 0, 'Inicio: Reclamo por Comisión', 'Colaborador reporta que otro asesor cobró su venta del AeroStrata Carbon Pro ($6,499 MXN)', 'Hola Alejandro, escucho que dedicaste 35 minutos en el Movement Lab y que la venta fue cobrada por otro compañero sin asignarte la comisión de $97.48 MXN. Entiendo perfectamente tu frustración. Para apoyarte con el protocolo Fair Play, ¿realizaste y firmaste digitalmente la prueba de Gait Analysis en la tablet?', [O('Sí realicé y firmé la prueba biomecánica en la tablet antes de cobrar.', 'N2'), O('No registré la prueba en la tablet, pero atendí al cliente 35 minutos.', 'N3')]),
+      N('N2', 'decision', 1, 'Verificación de Registro Cinemático', '¿Coincide la hora del Gait Analysis en tablet con el ticket POS?', 'Gracias por confirmarlo. Según el protocolo vigente de Kinetix, la comisión pertenece irrevocablemente a quien firmó el Gait Analysis en tablet. Tu Store Manager cotejará la hora del reporte con el ticket del POS para reasignártela. ¿Ya ves el ajuste o prefieres revisión manual?', [O('Perfecto, me queda claro y ya veo el ajuste en proceso.', 'N4'), O('Aún no aparece el ajuste o hubo un error en el sistema POS.', 'N5')]),
+      N('N3', 'decision', 2, 'Ausencia de Registro Cinemático', 'Sin firma digital del Gait Analysis en tablet del Movement Lab', 'Comprendo el esfuerzo y el tiempo que invertiste con el maratonista. Sin embargo, el protocolo Fair Play establece que la comisión solo se asigna con la firma digital en la tablet. Para próximas ventas, te sugiero guardar el reporte antes de pasar a caja. ¿Cómo te sientes con esta orientación?', [O('De acuerdo, registraré siempre las pruebas a tiempo en la tablet.', 'N4'), O('No me parece justo, la tablet falló y necesito que RRHH lo revise.', 'N5')]),
+      N('N4', 'cierre', 3, 'Cierre Exitoso y Confirmación', 'Colaborador satisfecho y se siente escuchado', 'Me alegra haberte escuchado y apoyado hoy. Antes de cerrar, ¿confirmas que te sientes respaldado y con claridad sobre el protocolo Fair Play en tu sucursal?', [], 'Registrar caso resuelto internamente + encuesta breve de satisfacción eNPS.'),
+      N('N5', 'escalamiento', 3, 'Escalamiento a Store Manager y RRHH', 'Inconformidad persistente o falla técnica en POS / Tablet', 'Entiendo la importancia de este caso para ti. He generado el Ticket #KTX-2026 y lo derivé a tu Store Manager y a Capital Humano para revisión manual en menos de 24 horas.', [], 'Generar Ticket #KTX-2026 y notificar automáticamente a Store Manager y Capital Humano.')
+    ];
+    if (c === 'B') return [
+      N('N1', 'raiz', 0, 'Inicio: Cliente Exigente por Garantía', 'Corredor exige devolución por Stratus Glide (25 días) sin prueba previa en Movement Lab', 'Escucho que estás atendiendo a un corredor exigente que reclama molestias lumbares y desgaste asimétrico en sus Stratus Glide con 25 días de uso. Entiendo lo tenso que es manejar una actitud prepotente en piso. Vamos juntos: ¿el cliente acepta realizar hoy una evaluación gratuita en el Movement Lab para validar el desgaste?', [O('Sí acepta pasar al Movement Lab para revisar la incompatibilidad biomecánica.', 'N2'), O('Se niega a la prueba y exige devolución inmediata en efectivo.', 'N3')]),
+      N('N2', 'decision', 1, 'Aplicación de Garantía 30 Días', 'Se confirma incompatibilidad biomecánica dentro de los 30 días', 'Excelente manejo. Al estar dentro de los 30 días y confirmarse sobrecarga o incompatibilidad biomecánica, la política autoriza cambio inmediato de modelo adecuado a su pisada o nota de crédito por el 100% ($4,599 MXN). ¿El cliente acepta alguna de estas dos opciones?', [O('Sí, aceptó el cambio de modelo recomendado en el Movement Lab.', 'N4'), O('Sigue inconforme y pide hablar con gerencia o reembolso en efectivo.', 'N5')]),
+      N('N3', 'decision', 2, 'Contención ante Negativa del Cliente', 'Cliente prepotente rechaza evaluación técnica y exige efectivo', 'Mantén la calma y tu seguridad emocional primero. Explícale con amabilidad que nuestra Garantía de 30 Días cubre cambio inmediato o nota de crédito al 100%, y que la evaluación es sin costo para proteger su salud lumbar. ¿Logró calmarse con esta opción?', [O('Sí, aceptó la nota de crédito al 100% sin escalar el conflicto.', 'N4'), O('No, continúa agresivo y exige devolución en efectivo.', 'N5')]),
+      N('N4', 'cierre', 3, 'Cierre Exitoso de Garantía', 'Cambio o nota de crédito aplicada conforme a política', '¡Gran trabajo aplicando empatía y rigor técnico! ¿Te sientes escuchado y respaldado con la orientación que recibiste para este caso?', [], 'Registrar aplicación de Garantía 30 días (cambio/nota de crédito 100%) en POS.'),
+      N('N5', 'escalamiento', 3, 'Escalamiento a Store Manager / RRHH', 'Cliente agresivo o solicitud excepcional fuera de política', 'No tienes que enfrentar solo una situación de maltrato. He alertado a tu Store Manager para intervención presencial inmediata y registrado el incidente en Kinetix HR para cuidar tu bienestar.', [], 'Alerta inmediata a Store Manager + registro preventivo en Capital Humano.')
+    ];
+    return [
+      N('N1', 'raiz', 0, 'Inicio: Molestia por Cambio de Turno', 'Asesor rechaza cubrir domingo de carrera Club Kinetix por aviso tardío', 'Escucho que te pidieron cubrir el domingo del evento del Club Kinetix con poco tiempo de anticipación y que ya tenías compromisos personales. Entiendo completamente tu molestia; respetar tu tiempo personal es fundamental. ¿Te gustaría explorar si existe alguna alternativa flexible antes de escalar el caso?', [O('Podría valorar un intercambio de día o apoyo parcial si se acuerda formalmente.', 'N2'), O('Definitivamente no puedo asistir ese domingo por un compromiso inamovible.', 'N3')]),
+      N('N2', 'decision', 1, 'Exploración de Acuerdo Voluntario', '¿Es viable proponer compensación o intercambio consensuado?', 'Aprecio mucho tu apertura al diálogo. Como aún no existe un protocolo formal para avisos tardíos, podemos proponer a tu Store Manager un descanso compensatorio o cobertura parcial voluntaria. ¿Te parece bien que enviemos esta propuesta formal?', [O('Sí, me parece justo si queda por escrito el día compensatorio.', 'N4'), O('Prefiero revisarlo directamente en una mediación con Capital Humano.', 'N5')]),
+      N('N3', 'decision', 2, 'Respeto a Compromiso Personal', 'Colaborador no tiene disponibilidad por aviso tardío', 'Comprendo totalmente que no puedas mover tu compromiso con tan poco aviso. Kinetix HR no impone sanciones ni obliga cambios sin protocolo claro. Podemos notificar a tu Store Manager para que busque cobertura voluntaria en otra sucursal. ¿Deseas que gestionemos esa mediación?', [O('Sí, gracias por respaldarme y comunicarlo de forma respetuosa.', 'N4'), O('Temo represalias del Store Manager, necesito intervención de RRHH.', 'N5')]),
+      N('N4', 'cierre', 3, 'Acuerdo Registrado y Cierre', 'Colaborador se siente escuchado y con ruta consensuada', 'Gracias por compartirlo con confianza. He dejado registrada tu postura de forma constructiva para tu Store Manager. ¿Confirmas que te sientes escuchado antes de cerrar?', [], 'Enviar propuesta consensuada al Store Manager y documentar retroalimentación para crear protocolo de turnos.'),
+      N('N5', 'escalamiento', 3, 'Escalamiento para Mediación RRHH', 'Falta de protocolo de turnos o tensión directiva', 'Tu tranquilidad es prioridad. He generado el Ticket #KTX-TURNO y lo escalé a Capital Humano para mediar con tu Store Manager hoy mismo sin que existan represalias.', [], 'Generar Ticket #KTX-TURNO a Capital Humano para mediación laboral y cobertura alterna.')
+    ];
+  }
+  empty() {
+    const N = (...a) => this.N(...a), O = (...a) => this.O(...a);
+    return [
+      N('N1', 'raiz', 0, 'Inicio del conflicto', '', '', [O('', 'N2'), O('', 'N3')]),
+      N('N2', 'decision', 1, 'Verificación de condición (Camino A)', '', '', [O('', 'N4'), O('', 'N5')]),
+      N('N3', 'decision', 2, 'Alternativa / Excepción (Camino B)', '', '', [O('', 'N4'), O('', 'N5')]),
+      N('N4', 'cierre', 3, 'Cierre Exitoso', '', ''),
+      N('N5', 'escalamiento', 3, 'Escalamiento a RRHH', '', '')
+    ];
+  }
+
+  componentDidMount() {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(this.KEY) || '{}'); } catch (e) {}
+    const sc = Object.assign({ A: this.guided('A'), B: this.empty(), C: [] }, saved.scenarios || {});
+    const meta = Object.assign({}, this.DEF_META, saved.meta || {});
+    this.setState({ scenarios: sc, meta, tab: saved.tab || 1, active: saved.active || 'A' }, () => { if ((saved.tab || 1) === 3) this.startSim(this.state.active); });
+  }
+  save() {
+    try { localStorage.setItem(this.KEY, JSON.stringify({ tab: this.state.tab, active: this.state.active, scenarios: this.state.scenarios, meta: this.state.meta })); } catch (e) {}
+  }
+  set(p, cb) { this.setState(p, () => { this.save(); if (cb) cb(); }); }
+  toast(msg, err) {
+    const id = Date.now() + Math.random();
+    this.setState(s => ({ toasts: [...s.toasts, { id, msg, bg: err ? '#C62828' : '#040404' }] }));
+    setTimeout(() => this.setState(s => ({ toasts: s.toasts.filter(t => t.id !== id) })), 2600);
+  }
+  ask(title, desc, yes) { this.setState({ confirm: { title, desc, yes } }); }
+  scroll0() { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} }
+  setTab(n) {
+    this.set({ tab: n }, () => { if (n === 3) this.startSim(this.state.active); });
+    this.scroll0();
+  }
+  setActive(c) { this.set({ active: c }); }
+  upd(fn) {
+    const s = this.state, list = JSON.parse(JSON.stringify(s.scenarios[s.active] || []));
+    fn(list);
+    this.set({ scenarios: Object.assign({}, s.scenarios, { [s.active]: list }) });
+  }
+  addNode() {
+    let id = '';
+    this.upd(l => {
+      const ex = new Set(l.map(n => n.id)); let k = l.length + 1;
+      while (ex.has('N' + k)) k++;
+      id = 'N' + k;
+      const first = l.length === 0;
+      l.push({ id, type: first ? 'raiz' : 'decision', phase: first ? this.P[0] : this.P[1], title: first ? 'Inicio del conflicto' : 'Nuevo Nodo ' + id, condition: '', message: '', options: [{ text: '', nextId: '' }, { text: '', nextId: '' }], finalAction: '' });
+    });
+    this.toast('Nodo ' + id + ' agregado');
+    setTimeout(() => this.goCard(id), 120);
+  }
+  goCard(id) {
+    const el = document.getElementById('node-card-' + id);
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + window.scrollY - 150;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+    this.setState({ flash: id });
+    setTimeout(() => this.setState({ flash: '' }), 1200);
+  }
+  delNode(i) {
+    const l = this.state.scenarios[this.state.active], t = l[i];
+    this.ask('Eliminar nodo ' + t.id, '¿Seguro que deseas eliminar "' + (t.title || t.id) + '"? Las opciones que apuntaban a ' + t.id + ' quedarán sin destino.', () => {
+      this.upd(list => { list.splice(i, 1); list.forEach(n => (n.options || []).forEach(o => { if (o.nextId === t.id) o.nextId = ''; })); });
+      this.toast('Nodo ' + t.id + ' eliminado');
+    });
+  }
+  field(i, f, v) {
+    this.upd(l => {
+      l[i][f] = v;
+      if (f === 'type' && !this.TYPES[v].leaf && (!l[i].options || !l[i].options.length)) l[i].options = [{ text: '', nextId: '' }, { text: '', nextId: '' }];
+    });
+  }
+  optField(i, j, f, v) { this.upd(l => { l[i].options[j][f] = v; }); }
+
+  startSim(code) {
+    const l = this.state.scenarios[code] || [];
+    if (!l.length) { this.setState({ simCode: code, simHist: [], simCur: null }); return; }
+    const root = l.find(n => n.type === 'raiz') || l[0];
+    this.setState({ simCode: code, simHist: [{ s: 'bot', id: root.id }], simCur: root.id });
+  }
+  pick(j) {
+    const { simCode, simCur, scenarios, simHist } = this.state, l = scenarios[simCode] || [];
+    const cur = l.find(n => n.id === simCur); if (!cur || !cur.options[j]) return;
+    const o = cur.options[j], h = [...simHist, { s: 'user', text: o.text || 'Opción ' + (j + 1) }];
+    const nx = l.find(n => n.id === o.nextId);
+    if (nx) { h.push({ s: 'bot', id: nx.id }); this.setState({ simHist: h, simCur: nx.id }); }
+    else { h.push({ s: 'err', text: 'Esta opción apunta a "' + (o.nextId || 'sin destino') + '", que no existe en tu árbol.' }); this.setState({ simHist: h }); }
+    setTimeout(() => { const el = document.getElementById('sim-chat'); if (el) el.scrollTop = el.scrollHeight; }, 50);
+  }
+
+  rowsFor(c, withSc) {
+    return (this.state.scenarios[c] || []).map(n => {
+      const t = this.TYPES[n.type] || this.TYPES.decision, o = t.leaf ? [] : (n.options || []);
+      const r = {};
+      if (withSc) r.Escenario = this.SC[c];
+      Object.assign(r, { ID_Nodo: n.id, Tipo_Nodo: t.short, Titulo_Nodo: n.title || '', Fase_Doble_Via: n.phase || '', Detonador_o_Condicion: n.condition || '', Mensaje_Chatbot: n.message || '',
+        Opcion_1_Usuario: o[0] ? o[0].text : '', Destino_Opcion_1: o[0] ? o[0].nextId : '', Opcion_2_Usuario: o[1] ? o[1].text : '', Destino_Opcion_2: o[1] ? o[1].nextId : '', Opcion_3_Usuario: o[2] ? o[2].text : '', Destino_Opcion_3: o[2] ? o[2].nextId : '', Accion_Final_o_Politica: n.finalAction || '' });
+      return r;
+    });
+  }
+  allRows() { let a = []; ['A', 'B', 'C'].forEach(c => { if ((this.state.scenarios[c] || []).length) a = a.concat(this.rowsFor(c, true)); }); return a; }
+  promptText() {
+    const m = this.state.meta, act = ['A', 'B', 'C'].filter(c => (this.state.scenarios[c] || []).length).map(c => this.SC[c]);
+    return 'Actúa como el chatbot interno de mediación digital "Kinetix HR — Fair Play Bot".\nHe adjuntado el archivo Excel "FairPlay_Kinetix_Arbol_Decision.xlsx" que contiene nuestro árbol de decisión oficial y nuestras reglas de negocio.\n\nINSTRUCCIONES OBLIGATORIAS:\n1. IDENTIDAD Y TONO:\n' + (m.tone || this.DEF_META.tone) + '\n\n2. LÍMITES Y ESCALAMIENTO:\n' + (m.limits || this.DEF_META.limits) + '\n\n3. USO DEL EXCEL ADJUNTO:\n- Lee la hoja "Tabla_Unificada_IA" (y las hojas individuales de: ' + (act.length ? act.join(', ') : 'Escenario A, B y C') + ') como tu flujo conversacional oficial.\n- Comienza siempre identificando el escenario del colaborador en el Nodo N1 (Raíz) aplicando escucha activa, parafraseo y validación emocional antes de hacer preguntas.\n- Guía la conversación paso a paso respetando las ramificaciones (Destino_Opcion_1, Destino_Opcion_2, Destino_Opcion_3) hasta llegar a un Nodo Hoja (Cierre Exitoso o Escalamiento a RRHH).\n- Al cerrar, confirma siempre si el colaborador se siente escuchado.\n\nCuando estés listo, salúdame como Kinetix HR Bot y espera a que yo inicie la conversación en el rol de colaborador.';
+  }
+  copyPrompt() {
+    const ta = document.createElement('textarea'); ta.value = this.promptText(); ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { document.execCommand('copy'); this.toast('Prompt copiado al portapapeles'); } catch (e) { this.toast('No se pudo copiar automáticamente', true); }
+    document.body.removeChild(ta);
+  }
+  exportCsv() {
+    const rows = this.allRows();
+    if (!rows.length) { this.toast('Agrega al menos un escenario con nodos antes de exportar.', true); return; }
+    const h = Object.keys(rows[0]), esc = v => '"' + String(v || '').replace(/"/g, '""').replace(/\r?\n/g, ' ') + '"';
+    const csv = [h.join(','), ...rows.map(r => h.map(k => esc(r[k])).join(','))].join('\r\n');
+    const url = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' }));
+    const a = document.createElement('a'); a.href = url; a.download = 'FairPlay_Kinetix_Arbol_Decision.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    this.toast('Archivo CSV descargado');
+  }
+  exportExcel() {
+    const uni = this.allRows();
+    if (!uni.length) { this.toast('Agrega al menos un escenario con nodos antes de exportar.', true); return; }
+    const X = window.XLSX;
+    if (!X) { this.toast('Librería Excel no disponible. Descargando CSV...', true); this.exportCsv(); return; }
+    try {
+      const m = this.state.meta, wb = X.utils.book_new();
+      const meta = [
+        { Campo: 'Proyecto', Contenido: 'Caso 3 — "Fair Play Digital" · Chatbot de Mediación Kinetix HR' },
+        { Campo: 'Institución', Contenido: 'Universidad Anáhuac Mayab · Módulo 5: Comunicación y Gestión de la Información con IA' },
+        { Campo: 'Equipo / Integrantes', Contenido: m.team || 'Sin especificar' },
+        { Campo: 'Arquitectura del Chatbot', Contenido: 'Opción 3: Híbrido (Reactivo para consultas 24/7 + Proactivo para alertas + Escalamiento automático a RRHH)' },
+        { Campo: 'Identidad y Tono', Contenido: m.tone || this.DEF_META.tone },
+        { Campo: 'Secuencia Obligatoria de Doble Vía', Contenido: '1. Escuchar y parafrasear -> 2. Validar emocionalmente -> 3. Solución basada en política interna -> 4. Confirmar que se siente escuchado antes de cerrar.' },
+        { Campo: 'Límites y Criterio de Escalamiento', Contenido: m.limits || this.DEF_META.limits },
+        { Campo: 'Prompt Sugerido para usar con este Excel', Contenido: this.promptText() }
+      ];
+      const w1 = X.utils.json_to_sheet(meta); w1['!cols'] = [{ wch: 36 }, { wch: 95 }];
+      X.utils.book_append_sheet(wb, w1, 'System_Prompt_y_Reglas');
+      const cols = [10, 18, 28, 24, 34, 55, 36, 16, 36, 16, 30, 16, 42].map(wch => ({ wch }));
+      ['A', 'B', 'C'].forEach(c => { const r = this.rowsFor(c, false); if (r.length) { const ws = X.utils.json_to_sheet(r); ws['!cols'] = cols; X.utils.book_append_sheet(wb, ws, this.SHEET[c]); } });
+      const wu = X.utils.json_to_sheet(uni); wu['!cols'] = [{ wch: 28 }, ...cols];
+      X.utils.book_append_sheet(wb, wu, 'Tabla_Unificada_IA');
+      X.writeFile(wb, 'FairPlay_Kinetix_Arbol_Decision.xlsx');
+      this.toast('Excel descargado');
+    } catch (e) { this.toast('Error al generar .xlsx. Descargando CSV...', true); this.exportCsv(); }
+  }
+
+  renderVals() {
+    const s = this.state;
+    if (!s.scenarios) return { isTab1: true, tabs: [], scBtns: [], nodes: [], checks: [], levels: [], orphans: [], toasts: [], simMsgs: [], simOpts: [], crumbs: [], rows: [], meta: {}, typeOpts: [], phaseOpts: [], dests: [] };
+    const T = this.TYPES, code = s.active, list = s.scenarios[code] || [];
+    const tabNames = ['1. ¿Qué es un nodo? y Caso 3', '2. Constructor del árbol', '3. Probar mi árbol (simulador)', '4. Exportar a Excel (.xlsx)'];
+    const tabs = tabNames.map((label, i) => ({ label, go: () => this.setTab(i + 1), bg: s.tab === i + 1 ? '#FF5900' : 'transparent', fg: s.tab === i + 1 ? '#fff' : '#262626' }));
+    const scMeta = { A: ['Escenario A', 'Comisiones (Movement Lab)'], B: ['Escenario B', 'Garantía 30 días'], C: ['Escenario C', 'Cambio de turno'] };
+    const scBtns = ['A', 'B', 'C'].map(c => {
+      const n = (s.scenarios[c] || []).length, ok = n >= 5, on = c === code;
+      return { eyebrow: scMeta[c][0], name: scMeta[c][1], badge: ok ? n + ' nodos ✓' : n + '/5 nodos', badgeBg: ok ? '#E3F3EA' : '#fff', badgeFg: ok ? '#1F6B42' : '#6B6B6B', border: on ? '#FF5900' : '#E6E6E6', bg: on ? '#FFF5EF' : '#fff', pick: () => this.setActive(c) };
+    });
+    const idSet = new Set(list.map(n => n.id));
+    const dests = [{ id: '', label: '-- Seleccionar nodo destino --' }, ...list.map(n => ({ id: n.id, label: n.id + ' — ' + (n.title || 'Sin título') }))];
+    const nodes = list.map((n, i) => {
+      const t = T[n.type] || T.decision, opts = n.options || [];
+      return {
+        id: n.id, cardId: 'node-card-' + n.id, type: n.type, phase: n.phase, title: n.title || '', condition: n.condition || '', message: n.message || '', finalAction: n.finalAction || '',
+        color: t.color, soft: t.soft, shadow: s.flash === n.id ? '0 0 0 4px rgba(255,89,0,.35)' : '0 1px 3px rgba(4,4,4,.08)',
+        isLeaf: t.leaf, notLeaf: !t.leaf, canDelete: i > 0, isRoot: i === 0, canAddOpt: opts.length < 3,
+        finalPlaceholder: n.type === 'escalamiento' ? 'Ej. Generar Ticket #KTX-2026 y notificar a RRHH y Store Manager' : 'Ej. Registrar caso resuelto internamente + encuesta eNPS',
+        onType: e => this.field(i, 'type', e.target.value), onPhase: e => this.field(i, 'phase', e.target.value),
+        onTitle: e => this.field(i, 'title', e.target.value), onCondition: e => this.field(i, 'condition', e.target.value),
+        onMessage: e => this.field(i, 'message', e.target.value), onFinal: e => this.field(i, 'finalAction', e.target.value),
+        onDelete: () => this.delNode(i),
+        onAddOpt: () => this.upd(l => { if (l[i].options.length < 3) l[i].options.push({ text: '', nextId: '' }); }),
+        options: opts.map((o, j) => ({ num: j + 1, text: o.text || '', nextId: o.nextId || '', canRemove: opts.length > 2,
+          onText: e => this.optField(i, j, 'text', e.target.value), onNext: e => this.optField(i, j, 'nextId', e.target.value),
+          onRemove: () => this.upd(l => { if (l[i].options.length > 1) l[i].options.splice(j, 1); }) }))
+      };
+    });
+    let broken = 0;
+    list.forEach(n => { if (!(T[n.type] || {}).leaf) (n.options || []).forEach(o => { if (!o.nextId || !idSet.has(o.nextId)) broken++; }); });
+    const cks = [
+      [list.length >= 5, 'Mínimo 5 nodos (' + list.length + '/5)'],
+      [list.some(n => n.type === 'cierre'), 'Tiene nodo de cierre exitoso'],
+      [list.some(n => n.type === 'escalamiento'), 'Tiene escalamiento a RRHH'],
+      [list.length > 0 && broken === 0, broken === 0 ? 'Sin conexiones rotas' : broken + ' rama(s) sin destino']
+    ];
+    const checks = cks.map(([ok, label]) => ({ label, mark: ok ? '✓' : '!', bg: ok ? '#E3F3EA' : '#FFF4D6', fg: ok ? '#1F6B42' : '#7A5200', dot: ok ? '#2E8B57' : '#B87D00' }));
+    const mini = n => { const t = T[n.type] || T.decision; return { id: n.id, title: n.title || 'Sin título', short: t.short, color: t.color, soft: t.soft, go: () => this.goCard(n.id),
+      branches: t.leaf ? [] : (n.options || []).map((o, k) => ({ text: o.text || 'Opción ' + (k + 1), dest: o.nextId || '?', color: o.nextId && idSet.has(o.nextId) ? '#B83F00' : '#C62828' })) }; };
+    const levels = [], seen = new Set();
+    if (list.length) {
+      const root = list.find(n => n.type === 'raiz') || list[0]; seen.add(root.id);
+      const q = [[root, 0]];
+      while (q.length) { const [n, d] = q.shift(); (levels[d] = levels[d] || []).push(n);
+        if (!(T[n.type] || {}).leaf) (n.options || []).forEach(o => { const tg = list.find(x => x.id === o.nextId); if (tg && !seen.has(tg.id)) { seen.add(tg.id); q.push([tg, d + 1]); } }); }
+    }
+    const lv = levels.map((l, i) => ({ label: 'Nivel ' + (i + 1), nodes: l.map(mini), arrow: i < levels.length - 1 ? '↓' : '' }));
+    const orphans = list.filter(n => !seen.has(n.id)).map(mini);
+
+    // simulador
+    const sl = s.scenarios[s.simCode] || [], cur = sl.find(n => n.id === s.simCur), ct = cur ? (T[cur.type] || T.decision) : null;
+    const simMsgs = s.simHist.map(h => {
+      if (h.s === 'user') return { justify: 'flex-end', bg: '#FF5900', fg: '#040404', tag: '', text: h.text };
+      if (h.s === 'err') return { justify: 'flex-start', bg: '#5b1a1a', fg: '#FFD0D0', tag: 'Aviso', text: h.text };
+      const n = sl.find(x => x.id === h.id) || {}, t = T[n.type] || T.decision;
+      return { justify: 'flex-start', bg: '#262626', fg: '#fff', tag: n.id + ' · ' + t.short, text: n.message || '(Este nodo aún no tiene mensaje redactado)' };
+    });
+    const visited = s.simHist.filter(h => h.s === 'bot');
+    const isLeafCur = cur && ct.leaf;
+    const simOpts = cur && !ct.leaf ? (cur.options || []).map((o, j) => ({ text: o.text || 'Opción ' + (j + 1) + ' (sin texto)', dest: o.nextId || '?', pick: () => this.pick(j) })) : [];
+    const simEnd = !!(cur && (ct.leaf || !(cur.options || []).length));
+
+    const rowsAll = this.allRows();
+    const rows = rowsAll.map(r => ({ sc: r.Escenario, id: r.ID_Nodo, type: r.Tipo_Nodo, title: r.Titulo_Nodo, phase: r.Fase_Doble_Via, message: r.Mensaje_Chatbot, action: r.Accion_Final_o_Politica || '-',
+      branches: [1, 2, 3].map(k => (r['Opcion_' + k + '_Usuario'] || r['Destino_Opcion_' + k]) ? k + ') ' + (r['Opcion_' + k + '_Usuario'] || '...') + ' → ' + (r['Destino_Opcion_' + k] || '?') : '').filter(Boolean).join('\n') || 'Fin de rama' }));
+    const actN = ['A', 'B', 'C'].filter(c => (s.scenarios[c] || []).length).length;
+
+    return {
+      tabs, isTab1: s.tab === 1, isTab2: s.tab === 2, isTab3: s.tab === 3, isTab4: s.tab === 4,
+      goExport: () => this.setTab(4), goBuilder: () => this.setTab(2),
+      goA: () => { this.set({ active: 'A' }, () => this.setTab(2)); }, goB: () => { this.set({ active: 'B' }, () => this.setTab(2)); }, goC: () => { this.set({ active: 'C' }, () => this.setTab(2)); },
+      askReset: () => this.ask('Restablecer toda la aplicación', 'Esto restaurará el Escenario A de ejemplo, limpiará los cambios guardados en este navegador y restablecerá las reglas por defecto. ¿Deseas continuar?', () => {
+        this.set({ scenarios: { A: this.guided('A'), B: this.empty(), C: [] }, meta: Object.assign({}, this.DEF_META), active: 'A', tab: 2 }); this.toast('Aplicación restablecida'); }),
+      askGuided: () => this.ask('Cargar ejemplo guiado (' + this.SC[code] + ')', 'Se cargarán 5 nodos completos y conectados de ejemplo para este escenario. Reemplaza los nodos actuales.', () => { this.upd(l => { l.splice(0, l.length, ...this.guided(code)); }); this.toast('Ejemplo guiado cargado en escenario ' + code); }),
+      askEmpty: () => this.ask('Cargar plantilla vacía (escenario ' + code + ')', 'Se crearán 5 nodos vacíos preconectados (N1 raíz, N2 y N3 decisión, N4 cierre y N5 escalamiento). Reemplaza los nodos actuales.', () => { this.upd(l => { l.splice(0, l.length, ...this.empty()); }); this.toast('Plantilla vacía lista en escenario ' + code); }),
+      addNode: () => this.addNode(),
+      scBtns, activeCode: code, isEmpty: list.length === 0, nodes, dests,
+      typeOpts: Object.keys(T).map(k => ({ value: k, label: T[k].label })), phaseOpts: this.P,
+      checks, levels: lv, orphans, hasOrphans: orphans.length > 0, orphanCount: orphans.length,
+      simCode: s.simCode, onSimScenario: e => this.startSim(e.target.value), restartSim: () => this.startSim(s.simCode),
+      simBadge: cur ? cur.id + ' · ' + ct.short : (sl.length ? '-' : 'Vacío'), simEmpty: sl.length === 0, simMsgs, simOpts, simEnd, simCur: s.simCur || '-',
+      simEndBg: cur && cur.type === 'escalamiento' ? '#5b1a1a' : '#3a2a20',
+      simEndText: cur ? (cur.finalAction || (cur.type === 'escalamiento' ? 'Escalado a RRHH y Store Manager.' : 'Caso resuelto con confirmación de escucha.')) : '',
+      crumbs: visited.map((h, i) => ({ id: h.id, arrow: i < visited.length - 1 ? '→' : '' })),
+      simPhase: cur ? cur.phase + ' (' + (cur.title || cur.id) + ')' : 'Agrega nodos en el constructor para probar.',
+      meta: s.meta, onTeam: e => this.set({ meta: Object.assign({}, s.meta, { team: e.target.value }) }),
+      onTone: e => this.set({ meta: Object.assign({}, s.meta, { tone: e.target.value }) }), onLimits: e => this.set({ meta: Object.assign({}, s.meta, { limits: e.target.value }) }),
+      prompt: s.tab === 4 ? this.promptText() : '', copyPrompt: () => this.copyPrompt(), exportExcel: () => this.exportExcel(), exportCsv: () => this.exportCsv(),
+      rows, noRows: rows.length === 0, exportSummary: rows.length + ' fila(s) en ' + actN + ' escenario(s) activos.',
+      hasConfirm: !!s.confirm, confirmTitle: s.confirm ? s.confirm.title : '', confirmDesc: s.confirm ? s.confirm.desc : '',
+      closeConfirm: () => this.setState({ confirm: null }),
+      confirmYes: () => { const f = s.confirm && s.confirm.yes; this.setState({ confirm: null }, () => f && f()); },
+      toasts: s.toasts
+    };
+  }
+}
+</script>
+</body>
+</html>
