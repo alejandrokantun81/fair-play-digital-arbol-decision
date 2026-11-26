@@ -105,6 +105,11 @@ a{color:var(--orange-700)}a:hover{color:var(--orange)}
 </div>
 </div>
 
+</section>
+</sc-if>
+
+<sc-if value="{{ isTab5 }}" hint-placeholder-val="{{ false }}">
+<section style="display:grid;gap:20px">
 <div style="background:#fff;border-radius:28px;padding:clamp(20px,4vw,32px);box-shadow:var(--shadow-sm);display:grid;gap:24px">
 <div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-start;padding-bottom:20px;border-bottom:1px solid var(--gray-200)">
 <div style="flex:2 1 420px;min-width:0">
@@ -176,7 +181,7 @@ a{color:var(--orange-700)}a:hover{color:var(--orange)}
 </div>
 
 <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
-<div style="flex:2 1 520px;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px">
+<div style="flex:1 1 100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px">
 <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
 <div style="background:#fff;border:2px dashed var(--gray-300);border-radius:28px;padding:40px 24px;text-align:center;display:grid;gap:12px;justify-items:center">
 <h3 style="margin:0;font-size:22px;font-weight:800;color:var(--rich-black)">El escenario {{ activeCode }} aún está vacío</h3>
@@ -237,51 +242,18 @@ a{color:var(--orange-700)}a:hover{color:var(--orange)}
 </sc-for>
 </div>
 </sc-if>
+<sc-if value="{{ n.showContinue }}" hint-placeholder-val="{{ false }}">
+<div style="padding-top:14px;border-top:1px solid var(--gray-200);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+<span style="font-size:13px;color:var(--gray-600);flex:1 1 220px">Completa el mensaje, las opciones (con su destino) o la acción final para continuar.</span>
+<x-import component-from-global-scope="AnHuacMayabEducarParaTransformar_44f5d9.Button" size="md" disabled="{{ n.cantContinue }}" onClick="{{ n.onContinue }}" hint-size="auto,48px">Continuar al {{ n.nextLabel }}</x-import>
+</div>
+</sc-if>
 </div>
 </article>
 </sc-for>
 </div>
 
-<aside style="flex:1 1 300px;min-width:0;position:sticky;top:132px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px">
-<div style="background:#fff;border-radius:24px;padding:20px;box-shadow:var(--shadow-sm)">
-<h3 style="margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600)">Checklist · Escenario {{ activeCode }}</h3>
-<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:8px">
-<sc-for list="{{ checks }}" as="c" hint-placeholder-count="4">
-<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-size:13px;font-weight:600;background:{{ c.bg }};color:{{ c.fg }}">
-<span style="flex:none;width:20px;height:20px;border-radius:50%;background:{{ c.dot }};color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center">{{ c.mark }}</span><span>{{ c.label }}</span>
-</div>
-</sc-for>
-</div>
-</div>
-<div style="background:#fff;border-radius:24px;padding:20px;box-shadow:var(--shadow-sm)">
-<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:12px"><h3 style="margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600)">Mapa en vivo</h3><span style="font-size:12px;color:var(--spanish-gray)">Clic para ir al nodo</span></div>
-<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px;max-height:55vh;overflow-y:auto;padding-right:4px">
-<sc-for list="{{ levels }}" as="lv" hint-placeholder-count="2">
-<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:8px">
-<p style="margin:0;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--spanish-gray)">{{ lv.label }}</p>
-<sc-for list="{{ lv.nodes }}" as="m">
-<button onClick="{{ m.go }}" style="width:100%;text-align:left;padding:10px 12px;border-radius:16px;border:2px solid {{ m.color }};background:{{ m.soft }};cursor:pointer;font-family:var(--font-sans);color:var(--rich-black)">
-<div style="display:flex;justify-content:space-between;gap:6px;align-items:flex-start"><span style="font-size:13px;font-weight:800">{{ m.id }} · {{ m.title }}</span><span style="flex:none;font-size:11px;font-weight:700;color:{{ m.color }}">{{ m.short }}</span></div>
-<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:6px">
-<sc-for list="{{ m.branches }}" as="b"><div style="display:flex;justify-content:space-between;gap:6px;font-size:12px;background:#fff;padding:3px 8px;border-radius:8px;min-width:0"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--gray-600)">{{ b.text }}</span><span style="flex:none;font-weight:800;color:{{ b.color }}">→ {{ b.dest }}</span></div></sc-for>
-</div>
-</button>
-</sc-for>
-</div>
-<div style="text-align:center;color:var(--spanish-gray);font-weight:800;line-height:1">{{ lv.arrow }}</div>
-</sc-for>
-<sc-if value="{{ hasOrphans }}" hint-placeholder-val="{{ false }}">
-<div style="padding-top:10px;border-top:1px dashed var(--warning);display:grid;gap:8px">
-<p style="margin:0;font-size:12px;font-weight:700;color:var(--orange-700);text-transform:uppercase">Nodos sin conectar ({{ orphanCount }})</p>
-<sc-for list="{{ orphans }}" as="m">
-<button onClick="{{ m.go }}" style="width:100%;text-align:left;padding:10px 12px;border-radius:16px;border:2px solid {{ m.color }};background:{{ m.soft }};cursor:pointer;font:800 13px var(--font-sans);color:var(--rich-black)">{{ m.id }} · {{ m.title }}</button>
-</sc-for>
-</div>
-</sc-if>
-<sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}"><p style="text-align:center;font-size:13px;color:var(--spanish-gray);padding:20px 0;margin:0">Agrega nodos para ver el mapa conectado.</p></sc-if>
-</div>
-</div>
-</aside>
+
 </div>
 </section>
 </sc-if>
@@ -423,7 +395,7 @@ a{color:var(--orange-700)}a:hover{color:var(--orange)}
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { tab: 1, active: 'A', scenarios: null, meta: null, simCode: 'A', simHist: [], simCur: null, confirm: null, toasts: [], flash: '' };
+  state = { tab: 1, active: 'A', shown: { A: 1, B: 1, C: 1 }, scenarios: null, meta: null, simCode: 'A', simHist: [], simCur: null, confirm: null, toasts: [], flash: '' };
   KEY = 'fairplay_kinetix_dc_v1';
   P = ['1. Escucha y Validación', '2. Verificación de Política', '3. Solución Procedimental', '4. Cierre / Escalamiento'];
   TYPES = {
@@ -485,10 +457,10 @@ class Component extends DCLogic {
     try { saved = JSON.parse(localStorage.getItem(this.KEY) || '{}'); } catch (e) {}
     const sc = Object.assign({ A: this.guided('A'), B: this.empty(), C: [] }, saved.scenarios || {});
     const meta = Object.assign({}, this.DEF_META, saved.meta || {});
-    this.setState({ scenarios: sc, meta, tab: saved.tab || 1, active: saved.active || 'A' }, () => { if ((saved.tab || 1) === 3) this.startSim(this.state.active); });
+    this.setState({ scenarios: sc, meta, shown: Object.assign({ A: 1, B: 1, C: 1 }, saved.shown || {}), tab: saved.tab || 1, active: saved.active || 'A' }, () => { if ((saved.tab || 1) === 3) this.startSim(this.state.active); });
   }
   save() {
-    try { localStorage.setItem(this.KEY, JSON.stringify({ tab: this.state.tab, active: this.state.active, scenarios: this.state.scenarios, meta: this.state.meta })); } catch (e) {}
+    try { localStorage.setItem(this.KEY, JSON.stringify({ tab: this.state.tab, active: this.state.active, shown: this.state.shown, scenarios: this.state.scenarios, meta: this.state.meta })); } catch (e) {}
   }
   set(p, cb) { this.setState(p, () => { this.save(); if (cb) cb(); }); }
   toast(msg, err) {
@@ -508,8 +480,15 @@ class Component extends DCLogic {
     fn(list);
     this.set({ scenarios: Object.assign({}, s.scenarios, { [s.active]: list }) });
   }
+  showN(c, n) { this.setState(s => ({ shown: Object.assign({}, s.shown, { [c]: n }) }), () => this.save()); }
+  nodeDone(n) {
+    if (!n.message || !n.message.trim()) return false;
+    if ((this.TYPES[n.type] || {}).leaf) return !!(n.finalAction && n.finalAction.trim());
+    return (n.options || []).length > 0 && n.options.every(o => o.text && o.text.trim() && o.nextId);
+  }
   addNode() {
     let id = '';
+    this.showN(this.state.active, (this.state.scenarios[this.state.active] || []).length + 1);
     this.upd(l => {
       const ex = new Set(l.map(n => n.id)); let k = l.length + 1;
       while (ex.has('N' + k)) k++;
@@ -622,8 +601,8 @@ class Component extends DCLogic {
     const s = this.state;
     if (!s.scenarios) return { isTab1: true, tabs: [], scBtns: [], nodes: [], checks: [], levels: [], orphans: [], toasts: [], simMsgs: [], simOpts: [], crumbs: [], rows: [], meta: {}, typeOpts: [], phaseOpts: [], dests: [] };
     const T = this.TYPES, code = s.active, list = s.scenarios[code] || [];
-    const tabNames = ['1. ¿Qué es un nodo? y Caso 3', '2. Constructor del árbol', '3. Probar mi árbol (simulador)', '4. Exportar a Excel (.xlsx)'];
-    const tabs = tabNames.map((label, i) => ({ label, go: () => this.setTab(i + 1), bg: s.tab === i + 1 ? '#FF5900' : 'transparent', fg: s.tab === i + 1 ? '#fff' : '#262626' }));
+    const tabDefs = [[1, '1. ¿Qué es un nodo?'], [5, '2. Escenarios'], [2, '3. Constructor del árbol'], [3, '4. Probar mi árbol (simulador)'], [4, '5. Exportar a Excel (.xlsx)']];
+    const tabs = tabDefs.map(([id, label]) => ({ label, go: () => this.setTab(id), bg: s.tab === id ? '#FF5900' : 'transparent', fg: s.tab === id ? '#fff' : '#262626' }));
     const scMeta = { A: ['Escenario A', 'Comisiones (Movement Lab)'], B: ['Escenario B', 'Garantía 30 días'], C: ['Escenario C', 'Cambio de turno'] };
     const scBtns = ['A', 'B', 'C'].map(c => {
       const n = (s.scenarios[c] || []).length, ok = n >= 5, on = c === code;
@@ -631,9 +610,13 @@ class Component extends DCLogic {
     });
     const idSet = new Set(list.map(n => n.id));
     const dests = [{ id: '', label: '-- Seleccionar nodo destino --' }, ...list.map(n => ({ id: n.id, label: n.id + ' — ' + (n.title || 'Sin título') }))];
-    const nodes = list.map((n, i) => {
+    const shownCount = Math.min(Math.max(1, (s.shown || {})[code] || 1), list.length);
+    const nodes = list.slice(0, shownCount).map((n, i) => {
       const t = T[n.type] || T.decision, opts = n.options || [];
+      const nxt = list[i + 1];
       return {
+        showContinue: i === shownCount - 1 && !!nxt, nextLabel: nxt ? nxt.id : '', cantContinue: !this.nodeDone(n),
+        onContinue: () => { this.showN(code, i + 2); setTimeout(() => nxt && this.goCard(nxt.id), 120); },
         id: n.id, cardId: 'node-card-' + n.id, type: n.type, phase: n.phase, title: n.title || '', condition: n.condition || '', message: n.message || '', finalAction: n.finalAction || '',
         color: t.color, soft: t.soft, shadow: s.flash === n.id ? '0 0 0 4px rgba(255,89,0,.35)' : '0 1px 3px rgba(4,4,4,.08)',
         isLeaf: t.leaf, notLeaf: !t.leaf, canDelete: i > 0, isRoot: i === 0, canAddOpt: opts.length < 3,
@@ -688,13 +671,13 @@ class Component extends DCLogic {
     const actN = ['A', 'B', 'C'].filter(c => (s.scenarios[c] || []).length).length;
 
     return {
-      tabs, isTab1: s.tab === 1, isTab2: s.tab === 2, isTab3: s.tab === 3, isTab4: s.tab === 4,
+      tabs, isTab1: s.tab === 1, isTab2: s.tab === 2, isTab3: s.tab === 3, isTab4: s.tab === 4, isTab5: s.tab === 5,
       goExport: () => this.setTab(4), goBuilder: () => this.setTab(2),
       goA: () => { this.set({ active: 'A' }, () => this.setTab(2)); }, goB: () => { this.set({ active: 'B' }, () => this.setTab(2)); }, goC: () => { this.set({ active: 'C' }, () => this.setTab(2)); },
       askReset: () => this.ask('Restablecer toda la aplicación', 'Esto restaurará el Escenario A de ejemplo, limpiará los cambios guardados en este navegador y restablecerá las reglas por defecto. ¿Deseas continuar?', () => {
-        this.set({ scenarios: { A: this.guided('A'), B: this.empty(), C: [] }, meta: Object.assign({}, this.DEF_META), active: 'A', tab: 2 }); this.toast('Aplicación restablecida'); }),
-      askGuided: () => this.ask('Cargar ejemplo guiado (' + this.SC[code] + ')', 'Se cargarán 5 nodos completos y conectados de ejemplo para este escenario. Reemplaza los nodos actuales.', () => { this.upd(l => { l.splice(0, l.length, ...this.guided(code)); }); this.toast('Ejemplo guiado cargado en escenario ' + code); }),
-      askEmpty: () => this.ask('Cargar plantilla vacía (escenario ' + code + ')', 'Se crearán 5 nodos vacíos preconectados (N1 raíz, N2 y N3 decisión, N4 cierre y N5 escalamiento). Reemplaza los nodos actuales.', () => { this.upd(l => { l.splice(0, l.length, ...this.empty()); }); this.toast('Plantilla vacía lista en escenario ' + code); }),
+        this.set({ shown: { A: 1, B: 1, C: 1 }, scenarios: { A: this.guided('A'), B: this.empty(), C: [] }, meta: Object.assign({}, this.DEF_META), active: 'A', tab: 2 }); this.toast('Aplicación restablecida'); }),
+      askGuided: () => this.ask('Cargar ejemplo guiado (' + this.SC[code] + ')', 'Se cargarán 5 nodos completos y conectados de ejemplo para este escenario. Reemplaza los nodos actuales.', () => { this.upd(l => { l.splice(0, l.length, ...this.guided(code)); }); this.showN(code, 5); this.toast('Ejemplo guiado cargado en escenario ' + code); }),
+      askEmpty: () => this.ask('Cargar plantilla vacía (escenario ' + code + ')', 'Se crearán 5 nodos vacíos preconectados (N1 raíz, N2 y N3 decisión, N4 cierre y N5 escalamiento). Reemplaza los nodos actuales.', () => { this.upd(l => { l.splice(0, l.length, ...this.empty()); }); this.showN(code, 1); this.toast('Plantilla vacía lista en escenario ' + code); }),
       addNode: () => this.addNode(),
       scBtns, activeCode: code, isEmpty: list.length === 0, nodes, dests,
       typeOpts: Object.keys(T).map(k => ({ value: k, label: T[k].label })), phaseOpts: this.P,

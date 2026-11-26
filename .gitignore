@@ -1,5 +1,7 @@
 # System / workspace artifacts
 .thumbnail
+uploads/
+Fair Play Digital standalone-src.dc.html
 .DS_Store
 Thumbs.db
 desktop.ini
